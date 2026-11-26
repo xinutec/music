@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- An eighth note: a round head, its stem, one flag. Solid white, because
+         this same drawable is the <monochrome> layer for themed icons.
+
+         Drawn on a 64 grid and scaled by 72/64 = 1.125 into the adaptive-icon
+         safe zone. The offset centres the INK, not the grid: the note spans
+         x 16..46, y 12..54, so its centre (31, 33) lands on 54,54 at
+         54 - 1.125 * 31 = 19.125 and 54 - 1.125 * 33 = 16.875. -->
+    <group
+        android:scaleX="1.125"
+        android:scaleY="1.125"
+        android:translateX="19.125"
+        android:translateY="16.875">
+        <!-- The head: a circle of radius 8 at (24, 46). -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M16,46 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 z" />
+        <!-- The stem, rising from the head's right side. -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M30,46 L30,12 L34,12 L34,46 Z" />
+        <!-- The flag, curling down and away from the stem's top. -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M34,12 C34,20 46,22 46,32 C46,36 44,38 42,40 C44,34 42,28 34,24 Z" />
+    </group>
+</vector>
