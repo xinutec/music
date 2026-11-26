@@ -1,0 +1,37 @@
+// A label column and 24 hours; each cell square, a 2px surface gap between.
+.grid {
+  display: grid;
+  grid-template-columns: 2.2rem repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+}
+
+.hour,
+.day {
+  font: var(--mat-sys-label-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// An hour with no plays. One with plays is filled from the five-step ramp,
+// --heat-1..5 in styles.scss (heatmap.ts picks the step).
+.cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--mat-sys-surface-container);
+}
+
+.table {
+  margin-top: 0.5rem;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  th,
+  td {
+    text-align: right;
+    padding: 0.1rem 0.4rem;
+  }
+}

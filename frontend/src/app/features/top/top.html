@@ -1,0 +1,43 @@
+<section>
+  <h2>Top</h2>
+  <app-period-picker />
+
+  <mat-button-toggle-group
+    class="kinds"
+    aria-label="Rank by"
+    hideSingleSelectionIndicator
+    [value]="kind()"
+    (change)="setKind($event.value)"
+  >
+    <mat-button-toggle value="artist">Artists</mat-button-toggle>
+    <mat-button-toggle value="album">Albums</mat-button-toggle>
+    <mat-button-toggle value="track">Tracks</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  @if (entries.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (entries.error()) {
+    <p class="hint error">Could not load the list — is music reachable on the VPN?</p>
+  } @else if (!entries.isLoading() && rows().length === 0) {
+    <p class="hint">No plays in this period.</p>
+  }
+
+  <ol class="list">
+    @for (r of rows(); track $index) {
+      <li>
+        <span class="rank tnum">{{ r.rank }}</span>
+        <span class="name">
+          <span class="title">{{ r.title }}</span>
+          @if (r.by) {
+            <span class="by">{{ r.by }}</span>
+          }
+        </span>
+        <span class="meter">
+          <span class="bar" [style.width.%]="r.width"></span>
+          <span class="plays tnum">{{ r.plays | number }}</span>
+        </span>
+      </li>
+    }
+  </ol>
+</section>

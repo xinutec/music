@@ -1,0 +1,8 @@
+<mat-form-field class="period" appearance="outline" subscriptSizing="dynamic">
+  <mat-label>Period</mat-label>
+  <mat-select [value]="period.preset()" (valueChange)="choose($event)">
+    @for (p of presets; track p.id) {
+      <mat-option [value]="p.id">{{ p.label }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

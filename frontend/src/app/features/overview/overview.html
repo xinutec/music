@@ -1,0 +1,59 @@
+<section>
+  <h2>Overview</h2>
+
+  @if (unlinked()) {
+    <mat-card appearance="outlined" class="link">
+      <mat-card-content>
+        <p>Link your Last.fm account to bring your listening history here.</p>
+        <a mat-flat-button routerLink="/settings">Link Last.fm</a>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <app-period-picker />
+
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    @if (failed()) {
+      <p class="hint error">Could not load your plays — is music reachable on the VPN?</p>
+    }
+
+    @if (summary.hasValue()) {
+      @let s = summary.value();
+      @if (s.plays === 0) {
+        <p class="hint">No plays in this period.</p>
+      } @else {
+        <div class="figures">
+          <div class="hero">
+            <span class="value">{{ s.plays | number }}</span>
+            <span class="label">plays</span>
+          </div>
+          <div>
+            <span class="value">{{ s.artists | number }}</span>
+            <span class="label">artists</span>
+          </div>
+          <div>
+            <span class="value">{{ s.tracks | number }}</span>
+            <span class="label">tracks</span>
+          </div>
+        </div>
+
+        <h3>Plays per {{ period.bucket() }}</h3>
+        <app-columns [points]="timeline.value()" [bucket]="period.bucket()" />
+      }
+    }
+
+    @if (recent.value().length) {
+      <h3 class="recent-head">Recently played</h3>
+      <ul class="recent">
+        @for (p of recent.value(); track $index) {
+          <li>
+            <span class="track">{{ p.track }}</span>
+            <span class="by">{{ p.artist }}</span>
+            <span class="when tnum">{{ localTime(p.played_at) }}</span>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>

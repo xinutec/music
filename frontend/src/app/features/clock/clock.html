@@ -1,0 +1,18 @@
+<section>
+  <h2>Clock</h2>
+  <app-period-picker />
+  <p class="hint">Plays by weekday and hour, {{ zone }} time. Darker is more.</p>
+
+  @if (clock.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (clock.error()) {
+    <p class="hint error">Could not load the clock — is music reachable on the VPN?</p>
+  } @else if (clock.hasValue()) {
+    @if (empty(clock.value())) {
+      <p class="hint">No plays in this period.</p>
+    } @else {
+      <app-heatmap [counts]="clock.value().counts" />
+    }
+  }
+</section>

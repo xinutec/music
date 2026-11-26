@@ -1,0 +1,36 @@
+<div class="chart">
+  <div class="axis tnum" aria-hidden="true">
+    @for (t of ticks(); track t) {
+      <span>{{ t | number }}</span>
+    }
+  </div>
+  <div class="plot" role="img" [attr.aria-label]="'Plays from ' + first() + ' to ' + last()">
+    @for (t of ticks(); track t) {
+      <span class="grid" [style.bottom.%]="(t / top()) * 100"></span>
+    }
+    <div class="bars">
+      @for (b of bars(); track $index) {
+        <span class="slot" [matTooltip]="b.label + ' · ' + (b.plays | number) + ' plays'">
+          <span class="bar" [style.height.%]="b.height"></span>
+        </span>
+      }
+    </div>
+  </div>
+</div>
+<div class="ends tnum" aria-hidden="true">
+  <span>{{ first() }}</span>
+  <span>{{ last() }}</span>
+</div>
+<details class="table">
+  <summary>Table</summary>
+  <table>
+    <thead>
+      <tr><th scope="col">Period</th><th scope="col">Plays</th></tr>
+    </thead>
+    <tbody>
+      @for (b of bars(); track $index) {
+        <tr><td>{{ b.label }}</td><td class="tnum">{{ b.plays | number }}</td></tr>
+      }
+    </tbody>
+  </table>
+</details>

@@ -1,0 +1,84 @@
+// Mark specs from the fleet's chart rules: columns at most 24px wide, a 2px
+// surface gap between neighbours, 4px rounded at the data end and square at
+// the baseline; hairline, recessive gridlines.
+.chart {
+  display: flex;
+  gap: 0.4rem;
+  height: 180px;
+}
+
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font: var(--mat-sys-label-small);
+  color: var(--mat-sys-on-surface-variant);
+  // Half a line above and below, so each tick sits on its gridline.
+  margin: -0.4rem 0;
+}
+
+.plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--mat-sys-outline-variant);
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+// The whole column is the hover target, not only the painted bar.
+.slot {
+  flex: 1 1 0;
+  max-width: 24px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-mark);
+}
+
+.slot:hover .bar {
+  background: var(--chart-mark-hover);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.25rem 0 0 2.4rem;
+  font: var(--mat-sys-label-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.table {
+  margin-top: 0.5rem;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.1rem 1rem 0.1rem 0;
+  }
+}

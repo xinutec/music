@@ -1,0 +1,62 @@
+.kinds {
+  margin-bottom: 0.75rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+    padding: 0.35rem 0;
+  }
+}
+
+.rank {
+  grid-row: 1 / span 2;
+  align-self: start;
+  text-align: right;
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.4rem;
+  overflow-wrap: anywhere;
+
+  .title {
+    font: var(--mat-sys-body-large);
+  }
+
+  .by {
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+    align-self: center;
+  }
+}
+
+// A bar at most 24px thick from one baseline, the value at its tip in ink.
+.meter {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+
+  .bar {
+    height: 10px;
+    min-width: 2px;
+    border-radius: 0 4px 4px 0;
+    background: var(--chart-mark);
+  }
+
+  .plays {
+    font: var(--mat-sys-label-medium);
+    color: var(--mat-sys-on-surface-variant);
+  }
+}

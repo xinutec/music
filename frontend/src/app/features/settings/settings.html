@@ -1,0 +1,81 @@
+<section>
+  <h2>Settings</h2>
+
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Last.fm</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (status.isLoading() && !status.hasValue()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+      @if (status.error()) {
+        <p class="hint error">Could not load the Last.fm link — is music reachable on the VPN?</p>
+      }
+
+      @if (status.hasValue()) {
+        @let s = status.value();
+        @if (!s.configured) {
+          <p class="hint">This server has no Last.fm API key yet, so nothing can be downloaded.</p>
+        }
+
+        @if (s.username) {
+          <dl class="facts">
+            <dt>Account</dt>
+            <dd>{{ s.username }}</dd>
+            <dt>Plays kept</dt>
+            <dd class="tnum">{{ s.scrobbles | number }}</dd>
+            @if (s.synced_through) {
+              <dt>Up to</dt>
+              <dd class="tnum">{{ localTime(s.synced_through) }}</dd>
+            }
+            @if (s.last_sync_at) {
+              <dt>Last download</dt>
+              <dd class="tnum">{{ localTime(s.last_sync_at) }}</dd>
+            }
+          </dl>
+
+          @if (syncing(); as sync) {
+            <p class="hint tnum">{{ progressText() }}</p>
+            <mat-progress-bar
+              [mode]="percent() === null ? 'indeterminate' : 'determinate'"
+              [value]="percent() ?? 0"
+            />
+          } @else {
+            @if (s.last_error) {
+              <p class="hint error">The last download failed: {{ s.last_error }}</p>
+            }
+            <button mat-stroked-button (click)="syncNow()" [disabled]="busy() || !s.configured">
+              Download new plays
+            </button>
+          }
+        } @else {
+          <p>Your plays are downloaded once in full, then every hour what is new.</p>
+          <form class="link" (ngSubmit)="link()">
+            <mat-form-field appearance="outline">
+              <mat-label>Last.fm username</mat-label>
+              <input
+                matInput
+                name="username"
+                autocomplete="username"
+                autocapitalize="off"
+                spellcheck="false"
+                [ngModel]="username()"
+                (ngModelChange)="username.set($event)"
+              />
+            </mat-form-field>
+            <button mat-flat-button type="submit" [disabled]="busy() || !s.configured || !username().trim()">
+              Link
+            </button>
+          </form>
+        }
+      }
+
+      @if (problem(); as p) {
+        <p class="hint error">{{ p }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <p class="hint build tnum">Build {{ build.sha }}</p>
+</section>

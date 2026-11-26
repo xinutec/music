@@ -1,0 +1,37 @@
+<div class="grid" role="img" aria-label="Plays by weekday and hour">
+  <span></span>
+  @for (h of hours; track h) {
+    <span class="hour tnum" aria-hidden="true">{{ h % 6 === 0 ? h : '' }}</span>
+  }
+  @for (r of rows(); track r.day) {
+    <span class="day">{{ r.day }}</span>
+    @for (c of r.cells; track $index) {
+      <span class="cell" [style.background]="c.fill" [matTooltip]="c.tip"></span>
+    }
+  }
+</div>
+<details class="table">
+  <summary>Table</summary>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Hour</th>
+          @for (r of rows(); track r.day) {
+            <th scope="col">{{ r.day }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (h of hours; track h) {
+          <tr>
+            <th scope="row" class="tnum">{{ h }}:00</th>
+            @for (r of rows(); track r.day) {
+              <td class="tnum">{{ r.cells[h]?.n ?? 0 | number }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</details>

@@ -1,0 +1,64 @@
+.link p {
+  margin: 0 0 0.75rem;
+}
+
+// One hero number for the view, two smaller figures beside it.
+.figures {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+
+  .value {
+    display: block;
+    font: var(--mat-sys-headline-small);
+  }
+
+  .hero .value {
+    font: var(--mat-sys-display-medium);
+  }
+
+  .label {
+    font: var(--mat-sys-label-medium);
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.recent-head {
+  margin-top: 1.5rem;
+}
+
+.recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .track {
+    font: var(--mat-sys-body-large);
+    overflow-wrap: anywhere;
+  }
+
+  .by {
+    grid-row: 2;
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+    overflow-wrap: anywhere;
+  }
+
+  .when {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    font: var(--mat-sys-label-small);
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
