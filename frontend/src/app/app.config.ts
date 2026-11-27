@@ -34,12 +34,11 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideBrowserGlobalErrorListeners(),
     { provide: LOCALE_ID, useValue: 'en-GB' },
-    // withComponentInputBinding: query/path params bind straight to component
-    // inputs (the history view reads source/collector/section/label this way).
+    // withComponentInputBinding: route params bind straight to component inputs.
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withFetch(), withInterceptors([authRedirectInterceptor, failedRequestInterceptor])),
-    // Cache the app shell + last-seen status so the dashboard opens instantly
-    // (and shows the last snapshot offline) — prod build only.
+    // Cache the app shell and the last answers, so the app opens instantly and
+    // shows the last figures offline — prod build only.
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',

@@ -1,11 +1,6 @@
-//! **`index.html` must revalidate; the hashed bundle may be kept forever.**
-//!
-//! WHY THIS IS A TEST AND NOT A CURL. Six apps were given this header on
-//! 2026-08-14 and the task was closed as "all fixed, deployed and curled". No
-//! standing check went with it, so when three more names were measured on
-//! 2026-09-07 — music among them, live since 2026-07-04 — nothing had ever
-//! asked them the question. A header verified by hand once is a header nobody
-//! is watching.
+//! **`index.html` must revalidate; the hashed bundle may be kept forever.** A
+//! standing test rather than a one-off curl: a header checked by hand once is a
+//! header nobody is watching.
 //!
 //! What goes wrong without it: with no `Cache-Control` a client falls back to
 //! HEURISTIC freshness, roughly a tenth of the document's age, and may keep

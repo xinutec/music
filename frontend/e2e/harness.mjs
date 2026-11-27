@@ -7,8 +7,6 @@
 export default {
   app: 'music',
   dist: 'dist/music-web/browser',
-  // No API stub. The one that used to sit in serve.mjs was life's, verbatim
-  // ('/api/items' with a cached avocado) — an endpoint this app does not have,
-  // arriving with the file it was copied from. The specs page.route everything,
-  // and anything they leave unrouted answers `[]`.
+  // No API stub: the specs page.route everything, and anything they leave
+  // unrouted answers `[]`.
 };

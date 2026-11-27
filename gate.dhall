@@ -65,15 +65,6 @@ in  { name = "music"
       , {-  Generated-types drift: regenerate the ts-rs bindings into a scratch
             directory and fail if the committed frontend output differs. Catches
             a Rust API-type edit that was not regenerated and committed.
-
-            This was two rows — `gen-types.sh`, then `git diff --exit-code` over
-            both output directories — and asking git was the defect. `git diff`
-            cannot see an untracked file, so a NEW wire type generated but never
-            `git add`ed left the row green: measured on life, same tree, exit 0
-            from `git diff --quiet` against exit 1 from `gen-types --check`.
-            Comparing content against the committed directory has no such blind
-            spot, and it writes nothing, so the gate no longer regenerates the
-            worktree as a side effect of checking it.
         -}
         G.Check::{
         , name = "generated types are current"
@@ -82,8 +73,7 @@ in  { name = "music"
         }
       , {-  `--frozen-lockfile` is pnpm ci: install exactly pnpm-lock.yaml, or
             fail. The gate has to run from a clean checkout — a fresh clone, or
-            the tree this repository's own collector runs in — not just a warm
-            dev machine.
+            CI — not just a warm dev machine.
         -}
         G.Check::{
         , name = "frontend deps match the lockfile"

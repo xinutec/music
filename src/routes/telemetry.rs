@@ -8,9 +8,9 @@
 //! happened".
 //!
 //! The events fold into the **same** log stream as the API requests, so a
-//! session reads as one timeline: `client-event kind=nav path=/problems`, then
-//! `client-event kind=tap label="Mute"`, then the `POST /api/mutes 200` the tap
-//! caused.
+//! session reads as one timeline: `client-event kind=nav path=/settings`, then
+//! `client-event kind=tap label="Download new plays"`, then the
+//! `POST /api/lastfm/sync 202` the tap caused.
 //!
 //! **There is no storage here.** These are logs, not data. The endpoint moves
 //! the client's events into the backend log and forgets them.

@@ -31,7 +31,7 @@
   "dataGroups": [
     {
       "name": "api",
-      "urls": ["/api/overview", "/api/problems", "/api/reports/**", "/api/history"],
+      "urls": ["/api/lastfm", "/api/stats/**", "/api/plays/**"],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 200,

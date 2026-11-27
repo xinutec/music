@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 
-// The read API is gated by a Nextcloud-login session (see the backend's
+// The API is gated by a Nextcloud-login session (see the backend's
 // AuthUser extractor). When a call comes back 401 the browser has no valid
 // session, so bounce to /login — a top-level backend route that kicks off the
 // NC OAuth flow and returns here. /login is not under /api, so this interceptor
@@ -9,8 +9,8 @@ import { catchError, throwError } from 'rxjs';
 //
 // dev-lint: allow-http-status — this interceptor IS music's HTTP error
 // boundary. It acts only on an exact 401 (an offline status 0 falls through and
-// rethrows, so there's no offline-vs-auth confusion to classify); a shared
-// discriminated-union classifier would be over-engineering for a read-only app.
+// rethrows, so there's no offline-vs-auth confusion to classify), and every
+// other failure is the screen's own to show.
 export const authRedirectInterceptor: HttpInterceptorFn = (req, next) =>
   next(req).pipe(
     catchError((err: HttpErrorResponse) => {

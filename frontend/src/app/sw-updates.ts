@@ -11,17 +11,15 @@ import { filter } from 'rxjs';
 const RECOVERY_KEY = 'music.sw-recovery-attempted';
 
 /**
- * Self-update, so a dashboard left open does not go on showing stale fleet status.
+ * Self-update, so an app left open does not go on running an old build.
  *
- * ⚠ **ngsw alone caches an app that never learns a new build exists**, which is what
- * this repo had: the shell and the last snapshot are cached for offline use, and
- * nothing ever checked for a newer build. Stale monitoring is worse than none,
- * because it looks fine.
+ * ⚠ **ngsw alone caches an app that never learns a new build exists**: the shell
+ * and the last answers are cached for offline use, and nothing checks for a newer
+ * build.
  *
- * The rules live in `@xinutec/ui-harness/sw-updates` — written and debugged in `life`,
- * the only app in the fleet that had them — and the one that matters most here is the
- * re-check on becoming visible: ngsw only re-checks at a navigation, which a resumed
- * long-lived tab never performs, and a dashboard left open for days IS that tab.
+ * The rules live in `@xinutec/ui-harness/sw-updates`, and the one that matters most
+ * is the re-check on becoming visible: ngsw only re-checks at a navigation, which a
+ * resumed long-lived tab — a phone app's WebView — never performs.
  *
  * This class is only the adapter. The policy is shared and unit-tested against a fake;
  * what is here is the Angular wiring, which is the part a test cannot reach.

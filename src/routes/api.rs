@@ -55,11 +55,6 @@ pub struct LastfmStatus {
     pub scrobbles: u32,
 }
 
-fn iso(t: NaiveDateTime) -> String {
-    t.and_utc()
-        .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
-}
-
 /// GET /api/lastfm
 pub async fn lastfm_status(
     State(app): State<AppState>,
@@ -83,7 +78,7 @@ pub async fn lastfm_status(
         .fetch_one(&app.pool)
         .await?;
     let (username, last_sync_at, synced_through, last_error) = match row {
-        Some((u, at, through, err)) => (Some(u), at.map(iso), through.map(iso), err),
+        Some((u, at, through, err)) => (Some(u), at.map(stats::iso), through.map(stats::iso), err),
         None => (None, None, None, None),
     };
     Ok(Json(LastfmStatus {
@@ -96,7 +91,7 @@ pub async fn lastfm_status(
         last_sync_at,
         synced_through,
         last_error,
-        scrobbles: u32::try_from(scrobbles).unwrap_or(u32::MAX),
+        scrobbles: stats::count(scrobbles),
     }))
 }
 

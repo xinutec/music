@@ -4,14 +4,22 @@ use anyhow::{Context, Result};
 use sqlx::MySqlPool;
 use sqlx::mysql::MySqlPoolOptions;
 
-/// The pool ceiling. Named rather than inline because `selfcheck` reports how
-/// close the pool is to it, and a denominator that lives in one place cannot
-/// disagree with the number it is measured against.
+/// The pool ceiling.
 pub const MAX_CONNECTIONS: u32 = 8;
 
 pub async fn connect(database_url: &str) -> Result<MySqlPool> {
     let pool = MySqlPoolOptions::new()
         .max_connections(MAX_CONNECTIONS)
+        .after_connect(|conn, _meta| {
+            Box::pin(async move {
+                // UTC, as every `DATETIME` is read back with `.and_utc()` and
+                // the session sweep compares against `NOW()`.
+                sqlx::query("SET time_zone = '+00:00'")
+                    .execute(&mut *conn)
+                    .await?;
+                Ok(())
+            })
+        })
         .connect(database_url)
         .await
         .context("connecting to MariaDB")?;

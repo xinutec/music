@@ -13,7 +13,6 @@ let subject = A.subject
 let Class = A.Class
 
 in  { ceilings =
-        -- bootstrap: provisioning a fresh install with its token
       { acts = 0
       , bootstrap = 0
       , by_design = 0

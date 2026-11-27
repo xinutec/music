@@ -46,11 +46,13 @@ pub struct Summary {
     pub last: Option<String>,
 }
 
-fn count(n: i64) -> u32 {
+/// A SQL count as the wire's `u32`; a count past 4 billion reads as the most.
+pub fn count(n: i64) -> u32 {
     u32::try_from(n).unwrap_or(u32::MAX)
 }
 
-fn iso(t: NaiveDateTime) -> String {
+/// A stored UTC time on the wire: RFC 3339, to the second.
+pub fn iso(t: NaiveDateTime) -> String {
     t.and_utc()
         .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
 }

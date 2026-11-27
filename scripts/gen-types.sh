@@ -15,16 +15,6 @@
 # content rather than by asking git — is dev-lint#gen-types, shared with the
 # four other repositories that had each grown their own version of it.
 #
-# THE GOLDEN WIRE FIXTURE IS NO LONGER GENERATED HERE. It used to be: the filter
-# was `export_` rather than `export_bindings`, which swept up
-# `export_golden_problems` as well. That test writes `tests/golden/` in place —
-# it resolves CARGO_MANIFEST_DIR itself and so ignores the scratch directory
-# TS_RS_EXPORT_DIR names — and a `--check` that writes to the worktree is not a
-# check. It is its own gate row now (`cargo test export_golden`, then
-# `git diff --exit-code -- tests/golden`), which is adequate there for the
-# reason it is not adequate here: one tracked file, overwritten in place, so
-# there is no added-file case for git to be blind to.
-#
 # `.cargo/config.toml` pins TS_RS_EXPORT_DIR to the committed output directory
 # so a plain `cargo test` writes somewhere sensible. gen-types sets that
 # variable in the environment, and cargo's `[env]` yields to an environment that

@@ -1,6 +1,6 @@
 //! A whole sign-in through the real router, against a stand-in Nextcloud that
 //! grants any code: the cookies it leaves behind. The session is a row, so this
-//! skips without MUSIC_TEST_DATABASE_URL.
+//! needs MUSIC_TEST_DATABASE_URL (tests/common).
 
 mod common;
 

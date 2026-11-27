@@ -1,12 +1,9 @@
 //! Liveness and readiness — two questions, deliberately not the same one.
 //!
-//! Both k8s probes used to point at `/healthz`, which returned the literal
-//! `"ok"`. That is the right answer for liveness and the wrong one for
-//! readiness: it proves the process is listening and nothing else, so a pod that
-//! could not reach its database — or had exhausted its pool, which is what
-//! #1053 was — reported Ready and kept taking traffic it answered with 500s. A
-//! probe that cannot fail does not just miss the fault; it asserts the opposite
-//! of it.
+//! `/healthz` answers the literal `"ok"`: right for liveness, wrong for
+//! readiness, as it proves the process is listening and nothing else. A pod that
+//! cannot reach its database, or has exhausted its pool, would report Ready and
+//! take traffic it answers with 500s. So readiness is `/readyz`, which asks.
 //!
 //! ⚠ **Liveness stays shallow, and that is not an oversight.** Liveness failing
 //! kills the container. If it depended on the database, a database outage would
@@ -30,7 +27,7 @@ use crate::state::AppState;
 /// than as a probe timeout, which says only that nothing answered and names no
 /// cause. It also has to be well ABOVE a normal `SELECT 1` (sub-millisecond
 /// here) so ordinary load never trips it: readiness flapping on a slow query
-/// turns a slow dashboard into no dashboard, which is worse than the fault.
+/// turns a slow app into no app, which is worse than the fault.
 const READY_BUDGET: Duration = Duration::from_secs(3);
 
 /// Liveness: the process is running and its executor is answering.

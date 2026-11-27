@@ -62,9 +62,6 @@ async fn cache_headers(
 /// ⚠ **A missing FILE must not be handed the page, and this mistake is
 /// invisible**: the wrong answer is a `200`, so a browser that asked for a
 /// woff2 and got HTML renders broken icons and reports nothing anywhere.
-/// Measured here 2026-09-08 — `/media/nope.woff2` answered `200 text/html`
-/// (#1478). `tasks` and memview's console both shipped it and were fixed this
-/// way; this is the third copy.
 ///
 /// The test is a dot in the last path segment. It is a heuristic, and the
 /// alternative — enumerating the bundle's own asset names — would have to be
@@ -135,9 +132,8 @@ pub fn router(state: AppState) -> Router {
             let index = index.clone();
             async move { spa(&index, uri.path()) }
         }));
-        // ⚠ The layer wraps the STATIC SERVICE ALONE. `health`'s first attempt
-        // hooked every route and stamped a year of `immutable` onto API JSON,
-        // which is this bug pointing the other way.
+        // ⚠ The layer wraps the STATIC SERVICE ALONE: on every route it would
+        // stamp a year of `immutable` onto API JSON.
         let serve = ServiceBuilder::new()
             .layer(axum::middleware::from_fn(cache_headers))
             .service(serve);
