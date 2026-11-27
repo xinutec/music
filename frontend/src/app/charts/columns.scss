@@ -40,6 +40,14 @@
   gap: 2px;
 }
 
+.bars.dense {
+  gap: 0;
+
+  .bar {
+    border-radius: 1px 1px 0 0;
+  }
+}
+
 // The whole column is the hover target, not only the painted bar.
 .slot {
   flex: 1 1 0;

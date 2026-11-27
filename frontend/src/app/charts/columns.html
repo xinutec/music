@@ -8,7 +8,7 @@
     @for (t of ticks(); track t) {
       <span class="grid" [style.bottom.%]="(t / top()) * 100"></span>
     }
-    <div class="bars">
+    <div class="bars" [class.dense]="dense()">
       @for (b of bars(); track $index) {
         <span class="slot" [matTooltip]="b.label + ' · ' + (b.plays | number) + ' plays'">
           <span class="bar" [style.height.%]="b.height"></span>

@@ -1,4 +1,4 @@
-import { test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import {
   expectCleanLayout,
   expectRecoversFromMissingBundle,
@@ -77,10 +77,14 @@ const RECENT: Play[] = [
   { played_at: '2026-11-26T13:50:40Z', artist: '王菲', album: '', track: '红豆' },
 ];
 
-async function mockApi(page: Page, status: LastfmStatus = STATUS): Promise<void> {
+async function mockApi(
+  page: Page,
+  status: LastfmStatus = STATUS,
+  timeline: TimelinePoint[] = TIMELINE,
+): Promise<void> {
   await page.route('**/api/lastfm', (r) => r.fulfill({ json: status }));
   await page.route('**/api/stats/summary**', (r) => r.fulfill({ json: SUMMARY }));
-  await page.route('**/api/stats/timeline**', (r) => r.fulfill({ json: TIMELINE }));
+  await page.route('**/api/stats/timeline**', (r) => r.fulfill({ json: timeline }));
   await page.route('**/api/stats/top**', (r) => r.fulfill({ json: TOP }));
   await page.route('**/api/stats/clock**', (r) => r.fulfill({ json: CLOCK }));
   await page.route('**/api/plays/recent**', (r) => r.fulfill({ json: RECENT }));
@@ -155,4 +159,24 @@ test('settings — not linked yet shows the form @ phone width', async ({ page }
   await page.goto('/settings');
   await page.getByLabel('Last.fm username').waitFor();
   await expectCleanLayout(page, testInfo);
+});
+
+// All time is one bar a month: 18 years is 220 bars, more than a phone has room
+// for with a gap between each. The gaps cannot shrink, so the bars would, to
+// nothing, and the chart would draw empty.
+test('overview — eighteen years of months still draws its bars @ phone width', async ({
+  page,
+}) => {
+  const months: TimelinePoint[] = Array.from({ length: 220 }, (_, i) => ({
+    start: ymd(new Date(2008, 7 + i, 1)),
+    plays: 400 + ((i * 53) % 900),
+  }));
+  await mockApi(page, STATUS, months);
+  await page.goto('/');
+  await page.getByText('Recently played').waitFor();
+  const widths = await page
+    .locator('app-columns .bar')
+    .evaluateAll((bars) => bars.map((b) => b.getBoundingClientRect().width));
+  expect(widths).toHaveLength(220);
+  expect(Math.min(...widths)).toBeGreaterThan(0.5);
 });
