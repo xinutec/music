@@ -21,7 +21,7 @@ in  { ceilings =
       }
     , subjects =
       [ subject "scripts/dev-db.sh" Class.OutOfScope ""
-          , subject "scripts/gen-types.sh" Class.OutOfScope ""
-          , subject "scripts/setup-hooks.sh" Class.OutOfScope ""
+      , subject "scripts/gen-types.sh" Class.OutOfScope ""
+      , subject "scripts/setup-hooks.sh" Class.OutOfScope ""
       ]
     }
