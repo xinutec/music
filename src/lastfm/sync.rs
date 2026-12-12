@@ -165,7 +165,6 @@ fn explain(e: LastfmError) -> anyhow::Error {
 
 /// [`run`] for a user through the app: reports progress, and records a failure
 /// on the account rather than only in the log.
-// dev-lint: allow-sqlx each archived page commits alone on purpose: the source is kept even when a later page or the final mark fails, and the mark moves only after the last page
 pub async fn run_for(app: &AppState, user_id: &str) -> Result<Outcome> {
     let key = app
         .cfg
@@ -197,7 +196,6 @@ pub async fn run_for(app: &AppState, user_id: &str) -> Result<Outcome> {
 
 /// Starts a run in the background unless one is already going for this user;
 /// `false` if it was.
-// dev-lint: allow-sqlx each archived page commits alone on purpose: the source is kept even when a later page or the final mark fails, and the mark moves only after the last page
 pub fn spawn(app: &AppState, user_id: &str) -> bool {
     let Some(guard) = app.begin_sync(user_id) else {
         return false;
@@ -221,7 +219,6 @@ pub fn spawn(app: &AppState, user_id: &str) -> bool {
 }
 
 /// Every hour, each linked user in turn.
-// dev-lint: allow-sqlx each archived page commits alone on purpose: the source is kept even when a later page or the final mark fails, and the mark moves only after the last page
 pub async fn hourly(app: AppState) {
     let mut tick = tokio::time::interval(std::time::Duration::from_secs(3600));
     loop {
